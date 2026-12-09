@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hover effect using GSAP | Paranoid</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://code.jquery.com/jquery-4.1.0.min.js"
+      integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk="
+      crossorigin="anonymous"
+    ></script>
+    <!-- TweenMax - GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.11.4/TweenMax.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="navigation-wrapper">
+      <div class="project-preview-wrapper">
+        <div class="project-preview"></div>
+      </div>
+      <ul class="navigation-list">
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-1">
+            <span data-text="Mouthwash">Mouthwash</span>
+          </a>
+        </li>
+        <div class="project-overlay"></div>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-2">
+            <span data-text="Offbeat">Offbeat</span>
+          </a>
+        </li>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-3">
+            <span data-text="Expansions">Expansions</span>
+          </a>
+        </li>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-4">
+            <span data-text="Canals">Canals</span>
+          </a>
+        </li>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-5">
+            <span data-text="Asteriks">Asteriks</span>
+          </a>
+        </li>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-6">
+            <span data-text="Charger">Charger</span>
+          </a>
+        </li>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-7">
+            <span data-text="Unlocked">Unlocked</span>
+          </a>
+        </li>
+        <li class="navigation-item">
+          <a href="#" class="navigation-link navigation-link-8">
+            <span data-text="Craft">Craft</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="progressbar"></div>
+    <script>
+      $(document).ready(function () {
+        TweenMax.set(".project-preview", { width: 0 });
+      });
+
+      var tl = new TimelineLite();
+
+      $(document)
+        .on("mouseover", ".navigation-item", function (evt) {
+          tl = new TimelineLite();
+          tl.to($(".project-preview"), 1, {
+            width: "600px",
+            ease: Expo.easeInOut,
+          });
+        })
+        .on("mouseout", ".navigation-item", function (evt) {
+          tl = new TimelineLite();
+          tl.to($(".project-preview"), 0.5, {
+            width: 0,
+            ease: Expo.easeInOut,
+          });
+        });
+
+      $(".navigation-link-1").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-1.jpg)" });
+      });
+
+      $(".navigation-link-2").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-2.jpg)" });
+      });
+
+      $(".navigation-link-3").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-3.jpg)" });
+      });
+
+      $(".navigation-link-4").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-4.jpg)" });
+      });
+
+      $(".navigation-link-5").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-5.jpg)" });
+      });
+
+      $(".navigation-link-6").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-6.jpg)" });
+      });
+
+      $(".navigation-link-7").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-7.jpg)" });
+      });
+
+      $(".navigation-link-8").hover(function () {
+        $(".project-preview").css({ "background-image": "url(img-8.jpg)" });
+      });
+
+      $(window).scroll(function () {
+        var scroll = $(window).scrollTop(),
+          dh = $(document).height(),
+          wh = $(window).height();
+        scrollPercent = (scroll / (dh - wh)) * 100;
+        $(".progressbar").css("height", scrollPercent + "%");
+      });
+    </script>
+  </body>
+</html>
