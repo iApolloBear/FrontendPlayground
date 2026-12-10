@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brutal Navigation Using GSAP | Paranoid</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      src="https://code.jquery.com/jquery-4.1.0.min.js"
+      integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.0.2/TweenMax.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="hero-section">
+        <div class="open-menu">
+          <ion-icon name="menu-outline"></ion-icon>
+        </div>
+        <div class="hero-img"></div>
+      </div>
+      <div class="menu-container">
+        <div class="close-menu">
+          <ion-icon name="close-outline"></ion-icon>
+        </div>
+        <div class="brand-logo">
+          <div class="logo">The Studio</div>
+        </div>
+        <div class="menu-links">
+          <div class="link menu-link-1"><a href="#">Home</a></div>
+          <div class="link menu-link-2"><a href="#">The Studio</a></div>
+          <div class="link menu-link-3"><a href="#">About</a></div>
+          <div class="link menu-link-4"><a href="#">Contact</a></div>
+        </div>
+        <div class="social-media">
+          <div class="link">
+            <a href="#">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </div>
+          <div class="link">
+            <a href="#">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </div>
+          <div class="link">
+            <a href="#">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </div>
+          <div class="link">
+            <a href="#">
+              <ion-icon name="logo-youtube"></ion-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+    <script>
+      var t1 = new TimelineMax({ paused: true });
+
+      t1.to(".menu-container", 0.4, {
+        right: "0%",
+      });
+
+      t1.staggerFrom(".link", 0.4, { opacity: 0 }, 0.1, "-=0.2");
+      t1.reverse();
+
+      $(document).on("click", ".open-menu", function () {
+        t1.reversed(!t1.reversed());
+      });
+
+      $(document).on("click", ".close-menu", function () {
+        t1.reversed(!t1.reversed());
+      });
+    </script>
+  </body>
+</html>
