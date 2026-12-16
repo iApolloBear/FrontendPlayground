@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSAP Accordion</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.2/TweenMax.min.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="acc-toggle" data-collapse="">
+      <div class="acc-block">
+        <div class="acc-no">(01)</div>
+        <div class="acc-title">Financial Statement</div>
+        <div class="acc-toggle-icon">
+          <ion-icon name="add-outline"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Lorem Ipsum is simply dummy text of the printing and typesetting
+        industry.
+      </li>
+      <li>Lorem Ipsum has been the industry's standard dummy text</li>
+      <li>when an unknown printer took a galley of type and scrambled.</li>
+    </ul>
+    <div class="acc-toggle" data-collapse="">
+      <div class="acc-block">
+        <div class="acc-no">(02)</div>
+        <div class="acc-title">TAX</div>
+        <div class="acc-toggle-icon">
+          <ion-icon name="add-outline"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Lorem Ipsum is simply dummy text of the printing and typesetting
+        industry.
+      </li>
+      <li>Lorem Ipsum has been the industry's standard dummy text</li>
+      <li>when an unknown printer took a galley of type and scrambled.</li>
+    </ul>
+    <div class="acc-toggle" data-collapse="">
+      <div class="acc-block">
+        <div class="acc-no">(03)</div>
+        <div class="acc-title">Accounting</div>
+        <div class="acc-toggle-icon">
+          <ion-icon name="add-outline"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Lorem Ipsum is simply dummy text of the printing and typesetting
+        industry.
+      </li>
+      <li>Lorem Ipsum has been the industry's standard dummy text</li>
+      <li>when an unknown printer took a galley of type and scrambled.</li>
+    </ul>
+    <script>
+      let parent = document.querySelectorAll("[data-collapse]");
+      parent.forEach((element) => {
+        let clickTarget = element.querySelector("*");
+        let collapseElement = element.nextElementSibling;
+        let collapseElementChildren = collapseElement.children;
+
+        let tl = new TimelineMax({
+          reversed: true,
+          paused: true,
+        });
+
+        tl.from(
+          collapseElement,
+          1.6,
+          {
+            className: "+=heightZero",
+            ease: Expo.easeInOut,
+          },
+          "open",
+        );
+
+        tl.staggerFrom(
+          collapseElementChildren,
+          1,
+          {
+            autoAlpha: 0,
+            y: "40%",
+            ease: Expo.easeInOut,
+          },
+          0.8,
+          "open+=.1",
+        );
+
+        clickTarget.addEventListener("click", () => {
+          tl.reversed() ? tl.play() : tl.reverse();
+        });
+      });
+    </script>
+  </body>
+</html>
